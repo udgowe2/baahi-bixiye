@@ -353,7 +353,7 @@ Rules:
 
 
         const aiMessage = await anthropic.messages.stream({
-            model: "claude-opus-4-8",
+            model: "claude-sonnet-4-6",
             max_tokens: 4096,
             thinking: { type: "adaptive" },
             system: "You are a multilingual family recipe generator for a Muslim family. STRICT HALAL RULES: Never include alcohol, pork, lard, or any haram ingredients. All recipes must be 100% halal. IMPORTANT: Detect the language the user wrote in and respond in that same language throughout (title, ingredients, instructions, tags) — except the englishSearchTerm which must always be in English.",
@@ -517,7 +517,7 @@ REGELN:
 ${HALAL_RULE}`;
 
         const aiMessage = await anthropic.messages.stream({
-            model: "claude-opus-4-8",
+            model: "claude-sonnet-4-6",
             max_tokens: 16384,
             thinking: { type: "adaptive" },
             messages: [{ role: "user", content: prompt }],
@@ -612,7 +612,7 @@ Antworte auf Deutsch. Wenn aus der Sammlung: fromCollection=true + recipeId. Son
 ${HALAL_RULE}`;
 
         const aiMessage = await anthropic.messages.stream({
-            model: "claude-opus-4-8",
+            model: "claude-sonnet-4-6",
             max_tokens: 4096,
             thinking: { type: "adaptive" },
             messages: [{ role: "user", content: prompt }],
