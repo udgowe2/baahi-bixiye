@@ -325,38 +325,24 @@ apiRouter.post("/generate-recipe", async (req, res) => {
     try {
         console.log(`[API Generate] Generating recipe for prompt: ${prompt}`);
 
-        const aiPrompt = `
-You are a skilled family cook and nutrition advisor. Create a recipe based on this user request:
-"${prompt}"
+        const aiPrompt = `Create a recipe for this request: "${prompt}"
 
-IMPORTANT: Detect the language of the user's request above and write the ENTIRE recipe (title, instructions, ingredient names, tags) in THAT SAME LANGUAGE.
-- If the user writes in English → respond in English
-- If the user writes in Somali (Af-Soomaali) → respond in Somali
-- If the user writes in German → respond in German
-- For any other language → respond in that language
-
-Rules:
-1. Respond with RAW JSON only, no other text.
-2. Normalize ingredient names clearly (e.g. "red pepper" not "pepper, red").
-3. Basic pantry items (salt, pepper, oil, flour, sugar, water, spices) MUST have isPantry: true.
-4. Instructions MUST use Markdown format with numbered steps.
-5. Give short descriptive tags (e.g. "Quick", "Kid-Friendly", "Vegetarian").
-6. Provide "englishSearchTerm" describing the dish in English (for image lookup), e.g. "chicken rice plate".
-7. Set mealTime: "breakfast", "lunch", "dinner" or "snack".
-8. Set category: "komplett", "gemuese", "fleisch" or "staerke".
-
-🚫 STRICT HALAL RULES (always apply regardless of language):
-- NEVER include: alcohol, pork, lard, pork gelatin, or any haram ingredients.
-- All meat must be Halal (islamically slaughtered).
-- If the request contains a haram ingredient, substitute a halal equivalent.
-`;
+- Respond in the SAME language as the request
+- Normalize ingredient names (e.g. "red pepper" not "pepper, red")
+- Basic pantry items (salt, pepper, oil, flour, sugar, water, spices) → isPantry: true
+- Instructions in Markdown with numbered steps
+- Tags: short and descriptive (e.g. "Quick", "Kid-Friendly")
+- englishSearchTerm: always in English (for image lookup)
+- mealTime: "breakfast" | "lunch" | "dinner" | "snack"
+- category: "komplett" | "gemuese" | "fleisch" | "staerke"
+- servings: e.g. "4 Portionen"`;
 
 
         const aiMessage = await anthropic.messages.stream({
             model: "claude-sonnet-4-6",
             max_tokens: 4096,
             thinking: { type: "adaptive" },
-            system: "You are a multilingual family recipe generator for a Muslim family. STRICT HALAL RULES: Never include alcohol, pork, lard, or any haram ingredients. All recipes must be 100% halal. IMPORTANT: Detect the language the user wrote in and respond in that same language throughout (title, ingredients, instructions, tags) — except the englishSearchTerm which must always be in English.",
+            system: "You are a multilingual family recipe generator. STRICT HALAL: Never use alcohol, pork, lard, or any haram ingredients — substitute automatically. Respond in the same language as the user's request; englishSearchTerm is always in English.",
             messages: [{ role: "user", content: aiPrompt }],
             tools: [{
                 name: "output_recipe",
