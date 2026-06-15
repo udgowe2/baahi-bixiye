@@ -341,7 +341,6 @@ apiRouter.post("/generate-recipe", async (req, res) => {
         const aiMessage = await anthropic.messages.stream({
             model: "claude-sonnet-4-6",
             max_tokens: 4096,
-            thinking: { type: "adaptive" },
             system: "You are a multilingual family recipe generator. STRICT HALAL: Never use alcohol, pork, lard, or any haram ingredients — substitute automatically. Respond in the same language as the user's request; englishSearchTerm is always in English.",
             messages: [{ role: "user", content: aiPrompt }],
             tools: [{
@@ -524,7 +523,7 @@ ${HALAL_RULE}`;
         const aiMessage = await anthropic.messages.stream({
             model: "claude-sonnet-4-6",
             max_tokens: 16384,
-            thinking: { type: "adaptive" },
+
             messages: [{ role: "user", content: prompt }],
             tools: [{
                 name: "output_week_plan",
@@ -619,7 +618,7 @@ ${HALAL_RULE}`;
         const aiMessage = await anthropic.messages.stream({
             model: "claude-sonnet-4-6",
             max_tokens: 4096,
-            thinking: { type: "adaptive" },
+
             messages: [{ role: "user", content: prompt }],
             tools: [{
                 name: "output_meal",
