@@ -518,6 +518,7 @@ REGELN:
 5. Antworte auf Deutsch (außer englishSearchTerm).
 6. "einkaufsliste_anzahl": Zahl der verschiedenen einzukaufenden Produkte (ohne Grundvorrat).
 7. "geteilt": Liste geteilter frischer Zutaten im Format ["Rahm: Mo + Mi", "Peperoni: Di + Do"].
+8. LEICHTE MAHLZEIT: Wenn an einem Tag BEIDE Mahlzeiten (Mittag + Abend) geplant sind, muss eine davon leicht sein (z.B. Suppe, Salat, Brot mit Aufschnitt, einfaches Sandwich). Schwere warme Gerichte nicht zweimal am selben Tag.
 ${HALAL_RULE}`;
 
         const aiMessage = await anthropic.messages.stream({
