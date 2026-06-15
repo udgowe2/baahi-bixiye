@@ -451,8 +451,29 @@ function computeShoppingCount(recipes: any[], pantry: string[]): number {
 
 apiRouter.post("/generate-week", async (req, res) => {
     try {
-        const { meals = ["dinner"], variety = 50, themeDays = {} } = req.body;
-        const mealList: string[] = Array.isArray(meals) && meals.length ? meals : ["dinner"];
+        const { days, meals, variety = 50, themeDays = {} } = req.body;
+
+        // New per-day format: days = [{dayIndex, meals[]}, ...]
+        // Old format fallback: meals = ["dinner", "lunch"] applied to all 7 days
+        const requestedSlots: { dayIndex: number; mealType: string }[] = [];
+        if (Array.isArray(days) && days.length > 0) {
+            for (const d of days) {
+                for (const meal of (d.meals || [])) {
+                    requestedSlots.push({ dayIndex: d.dayIndex, mealType: meal });
+                }
+            }
+        } else {
+            const mealList: string[] = Array.isArray(meals) && meals.length ? meals : ["dinner"];
+            for (let day = 0; day < 7; day++) {
+                for (const meal of mealList) {
+                    requestedSlots.push({ dayIndex: day, mealType: meal });
+                }
+            }
+        }
+
+        if (requestedSlots.length === 0) {
+            return res.status(400).json({ error: "Keine Mahlzeiten ausgewählt." });
+        }
 
         const [recipeRows]: any = await pool.query("SELECT * FROM recipes");
         const existingRecipes = recipeRows.map((r: any) => ({
@@ -462,13 +483,10 @@ apiRouter.post("/generate-week", async (req, res) => {
         }));
         const pantry = await getPantry();
 
-        const slotsList: string[] = [];
-        for (let day = 0; day < 7; day++) {
-            for (const meal of mealList) {
-                const theme = themeDays?.[String(day)] ? ` (Themen-Tag: ${themeDays[String(day)]})` : "";
-                slotsList.push(`Tag ${day} (${DAY_NAMES[day]}) – ${MEAL_LABELS[meal] || meal}${theme}`);
-            }
-        }
+        const slotsList: string[] = requestedSlots.map(({ dayIndex, mealType }) => {
+            const theme = themeDays?.[String(dayIndex)] ? ` (Themen-Tag: ${themeDays[String(dayIndex)]})` : "";
+            return `Tag ${dayIndex} (${DAY_NAMES[dayIndex]}) – ${MEAL_LABELS[mealType] || mealType}${theme}`;
+        });
 
         // variety: 0 = möglichst sparsam einkaufen, 100 = maximale Abwechslung
         const varietyHint = variety <= 33
