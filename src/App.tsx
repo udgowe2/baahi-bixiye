@@ -431,13 +431,15 @@ export default function App() {
             >
               <Package size={18} />
             </button>
-            <button
-              onClick={() => setShowPrintView(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-full text-sm font-bold hover:bg-gray-50 transition-all shadow-sm"
-            >
-              <Printer size={18} />
-              <span className="hidden sm:inline">Woche drucken</span>
-            </button>
+            {(activeTab === "overview" || activeTab === "planner") && (
+              <button
+                onClick={() => setShowPrintView(true)}
+                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-full text-sm font-bold hover:bg-gray-50 transition-all shadow-sm"
+              >
+                <Printer size={18} />
+                <span className="hidden sm:inline">Woche drucken</span>
+              </button>
+            )}
           </div>
         </div>
       </header>

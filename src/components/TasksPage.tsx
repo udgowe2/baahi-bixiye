@@ -58,7 +58,7 @@ export const TasksPage: React.FC<TasksPageProps> = ({ tasks, onAddTask, onToggle
           type="text"
           value={newTaskText}
           onChange={(e) => setNewTaskText(e.target.value)}
-          placeholder="Neue Aufgabe hinzufügen..."
+          placeholder="Neue Aufgabe..."
           className="flex-1 px-5 py-4 bg-white border-2 border-gray-100 rounded-2xl text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-indigo-300 focus:ring-4 focus:ring-indigo-50 transition-all shadow-sm text-sm font-medium"
         />
         <button

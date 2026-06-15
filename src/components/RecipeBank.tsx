@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { Recipe, RecipeMealTime, RecipeCategory } from "../types";
 import { RecipeCard, MEAL_TIME_LABELS, CATEGORY_LABELS } from "./RecipeCard";
-import { Search, Plus, Sparkles } from "lucide-react";
+import { Search, Plus, Sparkles, ChevronDown, ChevronUp } from "lucide-react";
 
 interface RecipeBankProps {
   recipes: Recipe[];
@@ -18,6 +18,7 @@ export const RecipeBank: React.FC<RecipeBankProps> = ({ recipes, onDelete, onEdi
   const [search, setSearch] = React.useState("");
   const [activeMealTime, setActiveMealTime] = React.useState<RecipeMealTime | "">("");
   const [activeCategory, setActiveCategory] = React.useState<RecipeCategory | "">("");
+  const [aiOpen, setAiOpen] = useState(false);
 
   const filteredRecipes = recipes.filter(r => {
     const activeTags = r.tags || [];
@@ -39,40 +40,50 @@ export const RecipeBank: React.FC<RecipeBankProps> = ({ recipes, onDelete, onEdi
     <div className="flex flex-col gap-6">
       
       {/* AI Generator Section */}
-      <div className="bg-indigo-50/50 rounded-3xl p-6 border border-indigo-100 flex flex-col gap-4">
-          <div className="flex items-center gap-2 text-indigo-800">
-              <Sparkles size={24} className="text-indigo-500" />
-              <h3 className="font-bold font-serif text-xl">Lass dich inspirieren!</h3>
-          </div>
-          <p className="text-sm text-indigo-600/80">
-              Beschreibe einfach, worauf du Lust hast oder welche Zutaten weg müssen. Die KI kreiert ein passendes Rezept für dich.
-          </p>
-          <form onSubmit={handleGenerate} className="flex flex-col md:flex-row gap-4 items-start md:items-stretch">
-              <div className="relative flex-1 w-full">
-                  <textarea
-                      placeholder="z.B. Ich habe 500g Hackfleisch und Karotten. Mach was Schnelles für Kinder..."
-                      value={prompt}
-                      onChange={(e) => setPrompt(e.target.value)}
-                      disabled={isGenerating}
-                      className="w-full pl-4 pr-10 py-3 bg-white border-2 border-indigo-100 rounded-2xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm min-h-[100px] resize-none text-gray-700 disabled:opacity-50"
-                      required
-                  />
-                  {isGenerating && (
-                      <div className="absolute right-4 top-4">
-                          <div className="animate-spin rounded-full h-5 w-5 border-2 border-indigo-500 border-t-transparent"></div>
+      <div className="bg-indigo-50/50 rounded-3xl border border-indigo-100 overflow-hidden">
+          <button
+              onClick={() => setAiOpen(o => !o)}
+              className="w-full flex items-center justify-between gap-2 px-5 py-4 text-left hover:bg-indigo-100/30 transition-colors"
+          >
+              <div className="flex items-center gap-2 text-indigo-800">
+                  <Sparkles size={20} className="text-indigo-500" />
+                  <span className="font-bold font-serif text-base">KI-Rezept erstellen</span>
+              </div>
+              {aiOpen ? <ChevronUp size={18} className="text-indigo-400" /> : <ChevronDown size={18} className="text-indigo-400" />}
+          </button>
+          {aiOpen && (
+              <div className="px-5 pb-5 flex flex-col gap-4 border-t border-indigo-100">
+                  <p className="text-sm text-indigo-600/80 pt-3">
+                      Was ist im Kühlschrank? Oder worauf habt ihr heute Lust?
+                  </p>
+                  <form onSubmit={handleGenerate} className="flex flex-col md:flex-row gap-4 items-start md:items-stretch">
+                      <div className="relative flex-1 w-full">
+                          <textarea
+                              placeholder="z.B. Schnelles Abendessen mit Hähnchen und Reis..."
+                              value={prompt}
+                              onChange={(e) => setPrompt(e.target.value)}
+                              disabled={isGenerating}
+                              className="w-full pl-4 pr-10 py-3 bg-white border-2 border-indigo-100 rounded-2xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm min-h-[100px] resize-none text-gray-700 disabled:opacity-50"
+                              required
+                          />
+                          {isGenerating && (
+                              <div className="absolute right-4 top-4">
+                                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-indigo-500 border-t-transparent"></div>
+                              </div>
+                          )}
                       </div>
-                  )}
+                      <div className="flex flex-col gap-2 shrink-0">
+                          <button
+                              type="submit"
+                              disabled={isGenerating || !prompt.trim()}
+                              className="px-6 py-4 h-full bg-indigo-600 text-white rounded-2xl font-bold hover:bg-indigo-700 transition-colors shadow-md shadow-indigo-200 disabled:opacity-50 flex items-center justify-center gap-2 whitespace-nowrap"
+                          >
+                              {isGenerating ? "Denkt nach..." : "Rezept generieren"}
+                          </button>
+                      </div>
+                  </form>
               </div>
-              <div className="flex flex-col gap-2 shrink-0">
-                  <button
-                      type="submit"
-                      disabled={isGenerating || !prompt.trim()}
-                      className="px-6 py-4 h-full bg-indigo-600 text-white rounded-2xl font-bold hover:bg-indigo-700 transition-colors shadow-md shadow-indigo-200 disabled:opacity-50 flex items-center justify-center gap-2 whitespace-nowrap"
-                  >
-                      {isGenerating ? "Denkt nach..." : "Rezept generieren"}
-                  </button>
-              </div>
-          </form>
+          )}
       </div>
 
       <div className="flex flex-col gap-4 mt-4">

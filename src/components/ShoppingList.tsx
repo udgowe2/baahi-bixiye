@@ -99,12 +99,12 @@ export const ShoppingList: React.FC<ShoppingListProps> = ({
 
   return (
     <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden max-w-2xl mx-auto w-full">
-      <div className="bg-indigo-600 p-6 text-white flex items-center justify-between">
+      <div className="p-5 border-b border-gray-100 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <ShoppingCart size={24} />
-          <h2 className="text-xl font-bold font-serif tracking-tight">Einkaufsliste</h2>
+          <ShoppingCart size={24} className="text-indigo-600" />
+          <h2 className="text-xl font-bold font-serif tracking-tight text-gray-800">Einkaufsliste</h2>
         </div>
-        <span className="text-xs font-bold bg-white/20 px-3 py-1 rounded-full uppercase tracking-widest">
+        <span className="text-xs font-bold bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full uppercase tracking-widest">
           {plannedShoppingItems.length + manualItems.length} Artikel
         </span>
       </div>
