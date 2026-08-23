@@ -15,7 +15,4 @@ services:
       DB_NAME: "Baahi"
       UPLOAD_DIR: "/data/uploads"
     volumes:
-      - uploads:/data/uploads
-
-volumes:
-  uploads:
+      - /volume1/docker/baahi-bixiye/uploads:/data/uploads
