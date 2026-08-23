@@ -7,13 +7,13 @@ services:
     ports:
       - "8051:3001"
     environment:
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
-      DB_HOST: 172.17.0.1
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY}"
+      DB_HOST: "172.17.0.1"
       DB_PORT: "3447"
-      DB_USER: root
-      DB_PASSWORD: ${DB_PASSWORD}
-      DB_NAME: Baahi
-      UPLOAD_DIR: /data/uploads
+      DB_USER: "root"
+      DB_PASSWORD: "${DB_PASSWORD}"
+      DB_NAME: "Baahi"
+      UPLOAD_DIR: "/data/uploads"
     volumes:
       - uploads:/data/uploads
 
